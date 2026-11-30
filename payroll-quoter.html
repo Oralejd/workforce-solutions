@@ -130,17 +130,6 @@
     .btn-secondary:hover { border-color: #888; }
     .copy-confirm { font-size: 11px; color: #0F6E56; font-weight: 600; }
 
-    /* ── JBC Consulting Quote Validation Card ── */
-    .jbc-consult-card { background: #111917; border: 1px solid #243832; border-radius: 12px; padding: 20px 22px; color: #fff; display: flex; flex-direction: column; gap: 12px; }
-    .jbc-consult-eyebrow { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #5DCAA5; }
-    .jbc-consult-title { font-size: 15px; font-weight: 700; color: #fff; margin-top: 2px; }
-    .jbc-consult-desc { font-size: 12.5px; color: #cbd5d1; line-height: 1.55; }
-    .jbc-consult-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 2px; }
-    .btn-jbc-primary { background: #1D9E75; color: #fff; border-radius: 24px; padding: 9px 18px; font-size: 12.5px; font-weight: 700; border: none; cursor: pointer; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; transition: background .15s; display: inline-flex; align-items: center; gap: 6px; }
-    .btn-jbc-primary:hover { background: #15805e; }
-    .btn-jbc-secondary { background: transparent; color: #9FE1CB; border: 1px solid #2e4a42; border-radius: 24px; padding: 8px 16px; font-size: 12.5px; font-weight: 600; transition: border-color .15s, color .15s; }
-    .btn-jbc-secondary:hover { border-color: #5DCAA5; color: #fff; }
-
     .footnote { font-size: 11px; color: #999; text-align: center; }
 
     /* ── Expanded Footer ── */
@@ -186,9 +175,9 @@
   <div class="top-bar">
     <div class="top-bar-left">
       <span class="top-bar-badge">Powered by JBC Consulting</span>
-      <span>Independent QuickBooks Workforce &amp; Intuit Enterprise Suite guidance.</span>
+      <span>Independent QuickBooks Workforce &amp; Intuit Enterprise Suite resource hub.</span>
     </div>
-    <a href="https://jbconsultdigital.com" class="top-bar-link">Work with JBC Consulting ↗</a>
+    <a href="https://jbconsultdigital.com" class="top-bar-link">JBC Consulting ↗</a>
   </div>
 
   <!-- Main Sticky Navigation -->
@@ -351,19 +340,6 @@
         <button class="btn-primary" id="copy-btn" onclick="doCopy()">Copy quote</button>
         <button class="btn-secondary" onclick="doEmail()">Email quote</button>
         <span class="copy-confirm" id="copy-confirm"></span>
-      </div>
-    </div>
-
-    <!-- JBC Consulting Validation & Implementation Handoff -->
-    <div class="jbc-consult-card">
-      <div>
-        <div class="jbc-consult-eyebrow">Powered by JBC Consulting</div>
-        <div class="jbc-consult-title">Want a second set of eyes on this quote or migration?</div>
-        <div class="jbc-consult-desc">Send your exact quote parameters to JBC Consulting to verify plan fit, multi-state tax setup, or whether Intuit Enterprise Suite makes more sense for your team.</div>
-      </div>
-      <div class="jbc-consult-actions">
-        <button type="button" class="btn-jbc-primary" onclick="doJbcReview()">Review Quote with JBC Consulting ↗</button>
-        <a href="https://jbconsultdigital.com" class="btn-jbc-secondary">Visit JBC Consulting</a>
       </div>
     </div>
 
@@ -596,13 +572,6 @@
     function doEmail() {
       const d = window._q;
       window.location.href = `mailto:?subject=${encodeURIComponent('QuickBooks Workforce ' + d.plan + ' — Quote')}&body=${encodeURIComponent(buildOutput())}`;
-    }
-
-    function doJbcReview() {
-      const d = window._q;
-      const subject = `QuickBooks Workforce Quote Review — ${d.plan} (${d.emps} EEs, ${d.states} State${d.states > 1 ? 's' : ''})`;
-      const body = `Hi JBC Consulting,\n\nI used the Workforce Solutions Payroll Quoter and would like a second set of eyes on this setup:\n\n${buildOutput()}\n\nCurrent payroll provider (if switching):\nQuestions or notes:\n`;
-      window.location.href = `mailto:hello@jbconsultdigital.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     }
 
     // Mobile Menu Toggle
