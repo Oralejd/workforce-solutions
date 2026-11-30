@@ -3,32 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QuickBooks Workforce Quoter | Workforce Solutions</title>
+  <title>QuickBooks Workforce Quoter | Workforce Solutions — Powered by JBC Consulting</title>
+  <meta name="description" content="Calculate US monthly list and promotional pricing for QuickBooks Workforce Payroll, Premium, and Elite. Powered by JBC Consulting.">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1a1a1a; background: #fafaf8; font-size: 15px; line-height: 1.6; }
     a { color: inherit; text-decoration: none; }
 
+    /* ── Top Co-Branding Strip ── */
+    .top-bar { background: #04342C; color: #E1F5EE; font-size: 12px; padding: 7px 32px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .top-bar-left { display: flex; align-items: center; gap: 8px; }
+    .top-bar-badge { background: rgba(29, 158, 117, 0.25); border: 1px solid rgba(159, 225, 203, 0.35); color: #9FE1CB; font-size: 10.5px; font-weight: 700; padding: 1px 8px; border-radius: 99px; letter-spacing: .03em; }
+    .top-bar-link { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+    .top-bar-link:hover { color: #9FE1CB; }
+
     /* ── Nav ── */
     .nav { background: #fff; border-bottom: 1px solid #e0dfd8; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; height: 56px; position: sticky; top: 0; z-index: 100; }
+    .nav-brand-wrap { display: flex; align-items: center; gap: 10px; }
     .nav-brand { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
     .nav-brand-dot { width: 9px; height: 9px; border-radius: 50%; background: #1D9E75; flex-shrink: 0; }
+    .nav-powered { font-size: 11px; color: #666; background: #f5f5f0; border: 1px solid #e0dfd8; padding: 2px 8px; border-radius: 99px; font-weight: 500; transition: border-color .15s, color .15s; }
+    .nav-powered:hover { border-color: #1D9E75; color: #0F6E56; }
     .nav-links { display: flex; align-items: center; }
     .nav-link { font-size: 13px; color: #555; padding: 0 12px; height: 56px; display: flex; align-items: center; border-bottom: 2px solid transparent; white-space: nowrap; transition: color .15s; }
     .nav-link:hover { color: #1a1a1a; }
     .nav-link.active { color: #1a1a1a; border-bottom-color: #1D9E75; font-weight: 700; }
-    .nav-cta { font-size: 13px; font-weight: 700; background: #1D9E75; color: #fff; border-radius: 20px; padding: 7px 16px; white-space: nowrap; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-cta { font-size: 13px; font-weight: 700; background: #1D9E75; color: #fff; border-radius: 20px; padding: 7px 16px; white-space: nowrap; transition: background .15s; }
     .nav-cta:hover { background: #0F6E56; }
     .nav-cta.active-page { background: #0F6E56; }
+    .nav-mobile-btn { display: none; background: #f5f5f0; border: 1px solid #e0dfd8; border-radius: 8px; padding: 6px 10px; font-size: 13px; font-weight: 600; color: #1a1a1a; cursor: pointer; }
+
     .nav-dropdown { position: relative; }
     .nav-dropdown-toggle { font-size: 13px; color: #555; padding: 0 12px; height: 56px; display: flex; align-items: center; gap: 4px; border-bottom: 2px solid transparent; white-space: nowrap; cursor: pointer; transition: color .15s; }
     .nav-dropdown-toggle:hover { color: #1a1a1a; }
     .nav-dropdown-toggle::after { content: "▾"; font-size: 10px; margin-top: 1px; }
-    .nav-dropdown-menu { display: none; position: absolute; top: 56px; left: 0; background: #fff; border: 1px solid #e0dfd8; border-radius: 0 0 10px 10px; min-width: 220px; z-index: 200; box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+    .nav-dropdown-menu { display: none; position: absolute; top: 56px; left: 0; background: #fff; border: 1px solid #e0dfd8; border-radius: 0 0 10px 10px; min-width: 230px; z-index: 200; box-shadow: 0 6px 16px rgba(0,0,0,.08); }
     .nav-dropdown:hover .nav-dropdown-menu { display: block; }
     .nav-dropdown-item { display: block; font-size: 13px; color: #555; padding: 10px 16px; border-bottom: 1px solid #f0efe8; transition: background .1s, color .1s; }
     .nav-dropdown-item:last-child { border-bottom: none; }
     .nav-dropdown-item:hover { background: #f5f5f0; color: #1a1a1a; }
+
+    /* ── Mobile Drawer ── */
+    .mobile-menu { display: none; background: #fff; border-bottom: 1px solid #e0dfd8; padding: 16px 20px; flex-direction: column; gap: 10px; }
+    .mobile-menu.open { display: flex; }
+    .mobile-group-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #888; margin-top: 6px; }
+    .mobile-link { font-size: 14px; color: #1a1a1a; padding: 4px 0; font-weight: 500; }
 
     /* ── Page header ── */
     .page-header { background: #f5f5f0; border-bottom: 1px solid #e0dfd8; padding: 40px 32px 36px; text-align: center; }
@@ -99,34 +119,87 @@
     .breakdown-row { display: flex; justify-content: space-between; font-size: 13px; color: #085041; }
     .breakdown-row span:last-child { font-weight: 700; }
 
-    .result-actions { display: flex; gap: 10px; margin-top: 18px; align-items: center; }
+    .smart-tip { margin-top: 14px; background: rgba(255, 255, 255, 0.72); border: 1px solid #9FE1CB; border-radius: 8px; padding: 10px 14px; font-size: 12px; color: #04342C; line-height: 1.5; display: none; }
+    .smart-tip.visible { display: block; }
+    .smart-tip a { color: #0F6E56; font-weight: 700; text-decoration: underline; }
+
+    .result-actions { display: flex; gap: 10px; margin-top: 18px; align-items: center; flex-wrap: wrap; }
     .btn-primary { background: #0F6E56; color: #fff; border-radius: 24px; padding: 10px 22px; font-size: 13px; font-weight: 700; border: none; cursor: pointer; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; transition: background .15s; }
     .btn-primary:hover { background: #085041; }
     .btn-secondary { background: #fff; color: #1a1a1a; border: 1px solid #ccc; border-radius: 24px; padding: 10px 22px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; transition: border-color .15s; }
     .btn-secondary:hover { border-color: #888; }
-    .copy-confirm { font-size: 11px; color: #0F6E56; }
+    .copy-confirm { font-size: 11px; color: #0F6E56; font-weight: 600; }
+
+    /* ── JBC Consulting Quote Validation Card ── */
+    .jbc-consult-card { background: #111917; border: 1px solid #243832; border-radius: 12px; padding: 20px 22px; color: #fff; display: flex; flex-direction: column; gap: 12px; }
+    .jbc-consult-eyebrow { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #5DCAA5; }
+    .jbc-consult-title { font-size: 15px; font-weight: 700; color: #fff; margin-top: 2px; }
+    .jbc-consult-desc { font-size: 12.5px; color: #cbd5d1; line-height: 1.55; }
+    .jbc-consult-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 2px; }
+    .btn-jbc-primary { background: #1D9E75; color: #fff; border-radius: 24px; padding: 9px 18px; font-size: 12.5px; font-weight: 700; border: none; cursor: pointer; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; transition: background .15s; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-jbc-primary:hover { background: #15805e; }
+    .btn-jbc-secondary { background: transparent; color: #9FE1CB; border: 1px solid #2e4a42; border-radius: 24px; padding: 8px 16px; font-size: 12.5px; font-weight: 600; transition: border-color .15s, color .15s; }
+    .btn-jbc-secondary:hover { border-color: #5DCAA5; color: #fff; }
 
     .footnote { font-size: 11px; color: #999; text-align: center; }
 
-    /* ── Footer ── */
-    .footer { background: #fff; border-top: 1px solid #e0dfd8; padding: 24px 32px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #999; margin-top: 40px; }
-    .footer-brand { font-weight: 700; color: #555; }
-    .footer-links { display: flex; gap: 20px; }
-    .footer-links a { color: #999; }
-    .footer-links a:hover { color: #555; }
+    /* ── Expanded Footer ── */
+    .footer { background: #fff; border-top: 1px solid #e0dfd8; padding: 40px 32px 28px; margin-top: 40px; color: #666; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; }
+    .footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 32px; padding-bottom: 28px; border-bottom: 1px solid #ecebe4; }
+    .footer-logo { font-size: 15px; font-weight: 700; color: #1a1a1a; display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .footer-tagline { font-size: 12.5px; color: #666; line-height: 1.6; margin-bottom: 14px; max-width: 300px; }
+    .powered-pill { display: inline-flex; align-items: center; gap: 6px; background: #f5f5f0; border: 1px solid #e0dfd8; border-radius: 99px; padding: 5px 12px; font-size: 12px; color: #444; font-weight: 500; transition: border-color .15s, background .15s; }
+    .powered-pill strong { color: #0F6E56; font-weight: 700; }
+    .powered-pill:hover { border-color: #1D9E75; background: #E1F5EE; }
+    .footer-col-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: #1a1a1a; margin-bottom: 12px; }
+    .footer-col-links { display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; }
+    .footer-col-links a { color: #666; transition: color .15s; }
+    .footer-col-links a:hover { color: #0F6E56; }
+    .footer-bottom { padding-top: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 12px; color: #888; }
+    .footer-bottom-links { display: flex; gap: 18px; }
+    .footer-bottom-links a:hover { color: #1a1a1a; }
 
+    @media (max-width: 900px) {
+      .nav-powered { display: none; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .top-bar { padding: 7px 20px; font-size: 11.5px; }
+      .nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .nav-mobile-btn { display: inline-block; }
+      .footer { padding: 32px 20px 24px; }
+      .footer-top { grid-template-columns: 1fr; gap: 24px; }
+    }
     @media (max-width: 600px) {
+      .plan-grid { grid-template-columns: 1fr; }
       .input-grid { grid-template-columns: 1fr; }
       .override-grid { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
       .page-header { padding: 28px 20px 24px; }
     }
   </style>
 </head>
 <body>
 
+  <!-- Top Co-Branding Strip -->
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <span class="top-bar-badge">Powered by JBC Consulting</span>
+      <span>Independent QuickBooks Workforce &amp; Intuit Enterprise Suite guidance.</span>
+    </div>
+    <a href="https://jbconsultdigital.com" class="top-bar-link">Work with JBC Consulting ↗</a>
+  </div>
+
+  <!-- Main Sticky Navigation -->
   <nav class="nav">
-    <a href="https://workforcesolutionsonline.com/" class="nav-brand"><div class="nav-brand-dot"></div>Workforce Solutions</a>
+    <div class="nav-brand-wrap">
+      <a href="https://workforcesolutionsonline.com/" class="nav-brand">
+        <div class="nav-brand-dot"></div>Workforce Solutions
+      </a>
+      <a href="https://jbconsultdigital.com" class="nav-powered">by JBC Consulting</a>
+    </div>
+
     <div class="nav-links">
       <a href="https://workforcesolutionsonline.com/" class="nav-link">Home</a>
       <div class="nav-dropdown">
@@ -152,11 +225,33 @@
       </div>
       <a href="https://workforcesolutionsonline.com/partner-resources" class="nav-link">Partner &amp; Accountant Resources</a>
     </div>
-    <a href="https://workforcesolutionsonline.com/payroll-quoter" class="nav-cta active-page">Payroll Quoter ↗</a>
+
+    <div class="nav-actions">
+      <a href="https://workforcesolutionsonline.com/payroll-quoter" class="nav-cta active-page">Payroll Quoter ↗</a>
+      <button type="button" class="nav-mobile-btn" id="mobileMenuBtn" aria-label="Toggle Menu">Menu ▾</button>
+    </div>
   </nav>
 
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="https://workforcesolutionsonline.com/" class="mobile-link">Home</a>
+    <div class="mobile-group-title">For SMBs</div>
+    <a href="https://workforcesolutionsonline.com/smb-challenges" class="mobile-link">Challenges for SMBs</a>
+    <a href="https://workforcesolutionsonline.com/how-qbo-payroll-helps" class="mobile-link">How QuickBooks Workforce helps</a>
+    <a href="https://workforcesolutionsonline.com/benefits-for-smbs" class="mobile-link">Benefits for SMBs</a>
+    <a href="https://workforcesolutionsonline.com/switching-from-desktop" class="mobile-link">Switching from Desktop?</a>
+    <a href="https://workforcesolutionsonline.com/switching-payroll-providers" class="mobile-link">Switching payroll providers</a>
+    <div class="mobile-group-title">Solutions &amp; Resources</div>
+    <a href="https://workforcesolutionsonline.com/intuit-enterprise-suite" class="mobile-link">Intuit Enterprise Suite</a>
+    <a href="https://workforcesolutionsonline.com/payroll-resources" class="mobile-link">Payroll resources</a>
+    <a href="https://workforcesolutionsonline.com/qb-time-resources" class="mobile-link">QB Time resources</a>
+    <a href="https://workforcesolutionsonline.com/projects-labor-costing" class="mobile-link">Projects &amp; labor costing</a>
+    <a href="https://workforcesolutionsonline.com/workforce-hcm" class="mobile-link">What's New: HCM Features ✦</a>
+    <a href="https://workforcesolutionsonline.com/partner-resources" class="mobile-link">Partner &amp; Accountant Resources</a>
+  </div>
+
   <div class="page-header">
-    <div class="page-header-eyebrow">Pricing Tool</div>
+    <div class="page-header-eyebrow">Pricing Tool · Powered by JBC Consulting</div>
     <h1>QuickBooks Workforce Quoter</h1>
     <p>US monthly list pricing · Workforce Payroll, Workforce Premium &amp; Workforce Elite · Updated August 2026</p>
   </div>
@@ -251,6 +346,7 @@
         <div class="breakdown-row"><span id="bd-emp-label">Employees (1)</span><span id="bd-emp"></span></div>
         <div class="breakdown-row"><span id="bd-state-label">Extra states (0)</span><span id="bd-state"></span></div>
       </div>
+      <div class="smart-tip" id="smart-tip"></div>
       <div class="result-actions">
         <button class="btn-primary" id="copy-btn" onclick="doCopy()">Copy quote</button>
         <button class="btn-secondary" onclick="doEmail()">Email quote</button>
@@ -258,16 +354,76 @@
       </div>
     </div>
 
+    <!-- JBC Consulting Validation & Implementation Handoff -->
+    <div class="jbc-consult-card">
+      <div>
+        <div class="jbc-consult-eyebrow">Powered by JBC Consulting</div>
+        <div class="jbc-consult-title">Want a second set of eyes on this quote or migration?</div>
+        <div class="jbc-consult-desc">Send your exact quote parameters to JBC Consulting to verify plan fit, multi-state tax setup, or whether Intuit Enterprise Suite makes more sense for your team.</div>
+      </div>
+      <div class="jbc-consult-actions">
+        <button type="button" class="btn-jbc-primary" onclick="doJbcReview()">Review Quote with JBC Consulting ↗</button>
+        <a href="https://jbconsultdigital.com" class="btn-jbc-secondary">Visit JBC Consulting</a>
+      </div>
+    </div>
+
     <div class="footnote">List rates · August 2026 · Taxes, add-ons, and negotiated discounts not included.</div>
 
   </main>
 
+  <!-- Expanded Multi-Column Footer -->
   <footer class="footer">
-    <div class="footer-brand">© 2026 Workforce Solutions</div>
-    <div class="footer-links">
-      <a href="https://workforcesolutionsonline.com/">Home</a>
-      <a href="https://workforcesolutionsonline.com/partner-resources">Partner resources</a>
-      <a href="https://workforcesolutionsonline.com/privacy-policy">Privacy policy</a>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-logo">
+            <div class="nav-brand-dot"></div>Workforce Solutions
+          </div>
+          <p class="footer-tagline">Your central resource hub for QuickBooks Workforce, QB Time, payroll compliance, and Intuit Enterprise Suite.</p>
+          <a href="https://jbconsultdigital.com" class="powered-pill">
+            <span>Powered by</span> <strong>JBC Consulting</strong> <span>↗</span>
+          </a>
+        </div>
+
+        <div>
+          <div class="footer-col-title">For Businesses</div>
+          <div class="footer-col-links">
+            <a href="https://workforcesolutionsonline.com/smb-challenges">Challenges for SMBs</a>
+            <a href="https://workforcesolutionsonline.com/how-qbo-payroll-helps">How QuickBooks Workforce helps</a>
+            <a href="https://workforcesolutionsonline.com/switching-payroll-providers">Switching payroll providers</a>
+            <a href="https://workforcesolutionsonline.com/intuit-enterprise-suite">Intuit Enterprise Suite</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Tools &amp; Guides</div>
+          <div class="footer-col-links">
+            <a href="https://workforcesolutionsonline.com/payroll-quoter">Payroll Quoter</a>
+            <a href="https://workforcesolutionsonline.com/payroll-resources">Payroll resources</a>
+            <a href="https://workforcesolutionsonline.com/qb-time-resources">QB Time resources</a>
+            <a href="https://workforcesolutionsonline.com/projects-labor-costing">Projects &amp; labor costing</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Partners &amp; Info</div>
+          <div class="footer-col-links">
+            <a href="https://workforcesolutionsonline.com/partner-resources">Partner &amp; Accountant Resources</a>
+            <a href="https://workforcesolutionsonline.com/workforce-hcm">What's New: HCM Features</a>
+            <a href="https://workforcesolutionsonline.com/reviews">Reviews</a>
+            <a href="https://jbconsultdigital.com">JBC Consulting</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 Workforce Solutions. Powered by <a href="https://jbconsultdigital.com" style="color:#0F6E56;font-weight:700;">JBC Consulting</a>.</div>
+        <div class="footer-bottom-links">
+          <a href="https://workforcesolutionsonline.com/">Home</a>
+          <a href="https://workforcesolutionsonline.com/partner-resources">Partner resources</a>
+          <a href="https://workforcesolutionsonline.com/privacy-policy">Privacy policy</a>
+        </div>
+      </div>
     </div>
   </footer>
 
@@ -384,6 +540,19 @@
       document.getElementById('bd-state-label').textContent = `Extra states (${addlSt})`;
       document.getElementById('bd-state').textContent       = fmt(stateCost);
 
+      // Dynamic helpful tip based on headcount / state count
+      const tipEl = document.getElementById('smart-tip');
+      const eliteTotal = PRICES.WorkforceElite.base + (PRICES.WorkforceElite.perEmployee * emps);
+      if (currentPlan === 'WorkforcePremium' && addlSt >= 4 && monthly >= eliteTotal) {
+        tipEl.innerHTML = `<strong>Tip:</strong> With ${states} filing states, <strong>Workforce Elite</strong> (${fmt(eliteTotal)}/mo list) includes unlimited states plus tax penalty protection for less or nearly the same cost.`;
+        tipEl.classList.add('visible');
+      } else if (emps >= 25) {
+        tipEl.innerHTML = `<strong>Scaling team?</strong> Businesses with ${emps}+ employees or multiple entities often benefit from <a href="https://workforcesolutionsonline.com/intuit-enterprise-suite">Intuit Enterprise Suite</a> for dimensions and multi-entity payroll.`;
+        tipEl.classList.add('visible');
+      } else {
+        tipEl.classList.remove('visible');
+      }
+
       window._q = { plan: PLAN_LABELS[currentPlan], emps, states, addlSt, base, perEmp, perSt, empCost, stateCost, monthly, promo50Monthly, promo30Monthly, p50on, p30on, p30mo };
     }
 
@@ -405,7 +574,7 @@
       if (d.p50on) lines.push(row('50% promo — base (3 mo):', fmt(d.promo50Monthly) + '/mo'));
       if (d.p30on) lines.push(row(`30/15 promo (${d.p30mo} mo):`, fmt(d.promo30Monthly) + '/mo'));
       if (d.p50on && d.p30on) lines.push('* Promos cannot be combined.');
-      lines.push('', 'Pricing as of August 2026. Subject to change.');
+      lines.push('', 'Pricing as of August 2026. Subject to change.', 'Generated via Workforce Solutions (Powered by JBC Consulting)');
       return lines.join('\n');
     }
 
@@ -429,6 +598,23 @@
       window.location.href = `mailto:?subject=${encodeURIComponent('QuickBooks Workforce ' + d.plan + ' — Quote')}&body=${encodeURIComponent(buildOutput())}`;
     }
 
+    function doJbcReview() {
+      const d = window._q;
+      const subject = `QuickBooks Workforce Quote Review — ${d.plan} (${d.emps} EEs, ${d.states} State${d.states > 1 ? 's' : ''})`;
+      const body = `Hi JBC Consulting,\n\nI used the Workforce Solutions Payroll Quoter and would like a second set of eyes on this setup:\n\n${buildOutput()}\n\nCurrent payroll provider (if switching):\nQuestions or notes:\n`;
+      window.location.href = `mailto:hello@jbconsultdigital.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('open');
+      });
+    }
+
+    // Open external links in new tab
     document.querySelectorAll('a[href]').forEach(a => {
       const href = a.getAttribute('href');
       const isExternal = href && (href.startsWith('http://') || href.startsWith('https://')) && !href.includes(window.location.hostname);
