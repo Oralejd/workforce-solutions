@@ -3,112 +3,250 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Intuit Enterprise Suite — Workforce Solutions</title>
+  <title>Intuit Enterprise Suite — Workforce Solutions | Powered by JBC Consulting</title>
+  <meta name="description" content="Explore Intuit Enterprise Suite capabilities, Summer 2026 release features, QBO Advanced comparisons, and fit assessment. Powered by JBC Consulting.">
+  <script>
+    (function() {
+      const saved = localStorage.getItem('wf_theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
   <style>
+    :root {
+      --bg-body: #fafaf8;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f5f5f0;
+      --bg-hover: #f5f5f0;
+      --border: #e0dfd8;
+      --border-subtle: #ecebe4;
+      --border-strong: #cccccc;
+      --text-primary: #1a1a1a;
+      --text-heading: #111111;
+      --text-secondary: #555555;
+      --text-muted: #888888;
+      --accent: #1D9E75;
+      --accent-hover: #0F6E56;
+      --accent-text: #0F6E56;
+      --accent-soft: #E1F5EE;
+      --accent-soft-border: #9FE1CB;
+      --ies-accent: #534AB7;
+      --ies-hover: #3C3489;
+      --ies-text: #3C3489;
+      --ies-eyebrow: #534AB7;
+      --ies-soft: #EEEDFE;
+      --ies-soft-alt: #F4F3FD;
+      --ies-border: #AFA9EC;
+      --ies-title: #26215C;
+      --ies-sub: #3C3489;
+      --ies-muted: #6b5f8f;
+      --dash-color: #cccccc;
+      --shadow-md: 0 6px 16px rgba(0,0,0,.08);
+    }
+
+    [data-theme="dark"] {
+      --bg-body: #111413;
+      --bg-surface: #181d1b;
+      --bg-subtle: #141816;
+      --bg-hover: #212825;
+      --border: #2a332f;
+      --border-subtle: #222926;
+      --border-strong: #3a4540;
+      --text-primary: #e8ecea;
+      --text-heading: #ffffff;
+      --text-secondary: #a6b0ac;
+      --text-muted: #78827e;
+      --accent: #1D9E75;
+      --accent-hover: #25b889;
+      --accent-text: #34d399;
+      --accent-soft: rgba(29, 158, 117, 0.14);
+      --accent-soft-border: rgba(52, 211, 153, 0.3);
+      --ies-accent: #7c73e6;
+      --ies-hover: #6359d6;
+      --ies-text: #c4b5fd;
+      --ies-eyebrow: #a78bfa;
+      --ies-soft: rgba(139, 92, 246, 0.16);
+      --ies-soft-alt: rgba(139, 92, 246, 0.22);
+      --ies-border: rgba(167, 139, 250, 0.32);
+      --ies-title: #ede9fe;
+      --ies-sub: #ddd6fe;
+      --ies-muted: #a78bfa;
+      --dash-color: #4b5563;
+      --shadow-md: 0 6px 16px rgba(0,0,0,.45);
+    }
+
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1a1a1a; background: #fafaf8; font-size: 15px; line-height: 1.6; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text-primary); background: var(--bg-body); font-size: 15px; line-height: 1.6; transition: background .2s, color .2s; }
     a { color: inherit; text-decoration: none; }
-    .nav { background: #fff; border-bottom: 1px solid #e0dfd8; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; height: 56px; position: sticky; top: 0; z-index: 100; }
-    .nav-brand { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-    .nav-brand-dot { width: 9px; height: 9px; border-radius: 50%; background: #1D9E75; flex-shrink: 0; }
+
+    /* Top Co-Branding Strip */
+    .top-bar { background: #04342C; color: #E1F5EE; font-size: 12px; padding: 7px 32px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid rgba(159, 225, 203, 0.15); }
+    .top-bar-left { display: flex; align-items: center; gap: 8px; }
+    .top-bar-badge { background: rgba(29, 158, 117, 0.25); border: 1px solid rgba(159, 225, 203, 0.35); color: #9FE1CB; font-size: 10.5px; font-weight: 700; padding: 1px 8px; border-radius: 99px; letter-spacing: .03em; }
+    .top-bar-link { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+    .top-bar-link:hover { color: #9FE1CB; }
+
+    /* Navigation */
+    .nav { background: var(--bg-surface); border-bottom: 1px solid var(--border); padding: 0 32px; display: flex; align-items: center; justify-content: space-between; height: 56px; position: sticky; top: 0; z-index: 100; transition: background .2s, border-color .2s; }
+    .nav-brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .nav-brand { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; color: var(--text-heading); }
+    .nav-brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    .nav-powered { font-size: 11px; color: var(--text-secondary); background: var(--bg-subtle); border: 1px solid var(--border); padding: 2px 8px; border-radius: 99px; font-weight: 500; transition: border-color .15s, color .15s; }
+    .nav-powered:hover { border-color: var(--accent); color: var(--accent-text); }
     .nav-links { display: flex; align-items: center; }
-    .nav-link { font-size: 13px; color: #555; padding: 0 12px; height: 56px; display: flex; align-items: center; border-bottom: 2px solid transparent; white-space: nowrap; transition: color .15s; }
-    .nav-link:hover { color: #1a1a1a; }
-    .nav-link.active { color: #1a1a1a; border-bottom-color: #1D9E75; font-weight: 700; }
-    .nav-cta { font-size: 13px; font-weight: 700; background: #1D9E75; color: #fff; border-radius: 20px; padding: 7px 16px; white-space: nowrap; }
-    .nav-cta:hover { background: #0F6E56; }
+    .nav-link { font-size: 13px; color: var(--text-secondary); padding: 0 12px; height: 56px; display: flex; align-items: center; border-bottom: 2px solid transparent; white-space: nowrap; transition: color .15s; }
+    .nav-link:hover { color: var(--text-heading); }
+    .nav-link.active { color: var(--text-heading); border-bottom-color: var(--accent); font-weight: 700; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .nav-cta { font-size: 13px; font-weight: 700; background: var(--accent); color: #fff; border-radius: 20px; padding: 7px 16px; white-space: nowrap; transition: background .15s; }
+    .nav-cta:hover { background: var(--accent-hover); }
+
+    /* Theme Toggle Button */
+    .theme-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text-primary); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: border-color .15s, background .15s; flex-shrink: 0; }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent-text); }
+    .icon-sun { display: none; }
+    .icon-moon { display: block; }
+    [data-theme="dark"] .icon-sun { display: block; }
+    [data-theme="dark"] .icon-moon { display: none; }
+
+    .nav-mobile-btn { display: none; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 13px; font-weight: 600; color: var(--text-primary); cursor: pointer; }
+
+    /* Dropdowns */
     .nav-dropdown { position: relative; }
-    .nav-dropdown-toggle { font-size: 13px; color: #555; padding: 0 12px; height: 56px; display: flex; align-items: center; gap: 4px; border-bottom: 2px solid transparent; white-space: nowrap; cursor: pointer; transition: color .15s; }
-    .nav-dropdown-toggle:hover { color: #1a1a1a; }
-    .nav-dropdown-toggle.active { color: #1a1a1a; border-bottom-color: #1D9E75; font-weight: 700; }
+    .nav-dropdown-toggle { font-size: 13px; color: var(--text-secondary); padding: 0 12px; height: 56px; display: flex; align-items: center; gap: 4px; border-bottom: 2px solid transparent; white-space: nowrap; cursor: pointer; transition: color .15s; }
+    .nav-dropdown-toggle:hover { color: var(--text-heading); }
+    .nav-dropdown-toggle.active { color: var(--text-heading); border-bottom-color: var(--accent); font-weight: 700; }
     .nav-dropdown-toggle::after { content: "▾"; font-size: 10px; margin-top: 1px; }
-    .nav-dropdown-menu { display: none; position: absolute; top: 56px; left: 0; background: #fff; border: 1px solid #e0dfd8; border-radius: 0 0 10px 10px; min-width: 220px; z-index: 200; box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+    .nav-dropdown-menu { display: none; position: absolute; top: 56px; left: 0; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 0 0 10px 10px; min-width: 230px; z-index: 200; box-shadow: var(--shadow-md); }
     .nav-dropdown:hover .nav-dropdown-menu { display: block; }
-    .nav-dropdown-item { display: block; font-size: 13px; color: #555; padding: 10px 16px; border-bottom: 1px solid #f0efe8; transition: background .1s, color .1s; }
+    .nav-dropdown-item { display: block; font-size: 13px; color: var(--text-secondary); padding: 10px 16px; border-bottom: 1px solid var(--border-subtle); transition: background .1s, color .1s; }
     .nav-dropdown-item:last-child { border-bottom: none; }
-    .nav-dropdown-item:hover { background: #f5f5f0; color: #1a1a1a; }
-    .nav-dropdown-item.active { font-weight: 700; color: #0F6E56; }
+    .nav-dropdown-item:hover { background: var(--bg-hover); color: var(--text-heading); }
+    .nav-dropdown-item.active { font-weight: 700; color: var(--accent-text); }
 
-    .page-header { background: #f5f5f0; border-bottom: 1px solid #e0dfd8; padding: 36px 32px 28px; }
+    /* Mobile Drawer */
+    .mobile-menu { display: none; background: var(--bg-surface); border-bottom: 1px solid var(--border); padding: 16px 20px; flex-direction: column; gap: 10px; }
+    .mobile-menu.open { display: flex; }
+    .mobile-group-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); margin-top: 6px; }
+    .mobile-link { font-size: 14px; color: var(--text-primary); padding: 4px 0; font-weight: 500; }
+
+    /* Page Header */
+    .page-header { background: var(--bg-subtle); border-bottom: 1px solid var(--border); padding: 36px 32px 28px; transition: background .2s, border-color .2s; }
     .page-header-inner { max-width: 1100px; margin: 0 auto; }
-    .eyebrow { font-size: 11px; font-weight: 700; color: #534AB7; text-transform: uppercase; letter-spacing: .07em; margin-bottom: 8px; }
-    .page-title { font-size: 26px; font-weight: 700; margin-bottom: 8px; line-height: 1.25; }
-    .page-sub { font-size: 14px; color: #555; line-height: 1.7; max-width: 640px; }
+    .eyebrow { font-size: 11px; font-weight: 700; color: var(--ies-eyebrow); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 8px; }
+    .page-title { font-size: 26px; font-weight: 700; margin-bottom: 8px; line-height: 1.25; color: var(--text-heading); }
+    .page-sub { font-size: 14px; color: var(--text-secondary); line-height: 1.7; max-width: 640px; }
 
+    /* Sections */
     .section { max-width: 1100px; margin: 0 auto; padding: 32px 32px 0; }
     .section:last-of-type { padding-bottom: 40px; }
-    .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #e0dfd8; }
-    .section-icon { width: 28px; height: 28px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
-    .section-title { font-size: 15px; font-weight: 700; }
+    .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .section-icon { width: 28px; height: 28px; border-radius: 7px; background: var(--ies-soft); color: var(--ies-eyebrow); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .section-title { font-size: 15px; font-weight: 700; color: var(--text-heading); }
 
+    /* Why Cards */
     .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .why-card { background: #fff; border: 1px solid #e0dfd8; border-radius: 12px; padding: 18px; }
-    .why-icon { font-size: 20px; margin-bottom: 10px; }
-    .why-title { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
-    .why-desc { font-size: 13px; color: #555; line-height: 1.6; }
+    .why-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; transition: background .2s, border-color .2s; }
+    .why-icon { width: 34px; height: 34px; border-radius: 8px; background: var(--ies-soft); color: var(--ies-eyebrow); display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+    .why-title { font-size: 14px; font-weight: 700; margin-bottom: 6px; color: var(--text-heading); }
+    .why-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
 
+    /* Feature Cards */
     .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .feature-card { background: #fff; border: 1px solid #e0dfd8; border-radius: 10px; padding: 20px; transition: border-color .15s, box-shadow .15s; display: flex; flex-direction: column; }
-    .feature-card:hover { border-color: #534AB7; box-shadow: 0 2px 10px rgba(83,74,183,.08); }
-    .feature-icon { font-size: 22px; margin-bottom: 10px; }
-    .feature-title { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
-    .feature-desc { font-size: 13px; color: #555; line-height: 1.55; }
+    .feature-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; transition: border-color .15s, box-shadow .15s, background .2s; display: flex; flex-direction: column; }
+    .feature-card:hover { border-color: var(--ies-accent); box-shadow: 0 2px 10px rgba(83,74,183,.12); }
+    .feature-icon { width: 34px; height: 34px; border-radius: 8px; background: var(--ies-soft); color: var(--ies-eyebrow); display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+    .feature-title { font-size: 14px; font-weight: 700; margin-bottom: 6px; color: var(--text-heading); }
+    .feature-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.55; }
     .new-badge { display: inline-block; background: #534AB7; color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; vertical-align: middle; margin-left: 6px; position: relative; top: -1px; }
     .beta-badge { display: inline-block; background: #FAEEDA; color: #633806; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; vertical-align: middle; margin-left: 6px; position: relative; top: -1px; }
+    [data-theme="dark"] .beta-badge { background: rgba(245, 158, 11, 0.22); color: #fbbf24; }
 
-    .table-wrap { overflow-x: auto; margin-bottom: 8px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    th { padding: 10px 14px; text-align: left; font-weight: 700; font-size: 12px; background: #f5f5f0; border-bottom: 2px solid #e0dfd8; }
-    th.th-ies { color: #3C3489; border-left: 2px solid #534AB7; border-right: 2px solid #534AB7; border-top: 2px solid #534AB7; }
-    td { padding: 9px 14px; border-bottom: 1px solid #f0efe8; color: #555; vertical-align: top; }
-    td:first-child { font-weight: 600; color: #1a1a1a; }
-    td.td-ies { border-left: 2px solid #534AB7; border-right: 2px solid #534AB7; font-weight: 600; color: #3C3489; }
-    td.dash { color: #ccc; }
-    .table-note { font-size: 11px; color: #999; line-height: 1.5; margin-top: 6px; }
-    .table-note a { color: #534AB7; }
+    /* Comparison Table */
+    .table-wrap { overflow-x: auto; margin-bottom: 8px; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 620px; }
+    th { padding: 12px 14px; text-align: left; font-weight: 700; font-size: 12px; background: var(--bg-subtle); color: var(--text-heading); border-bottom: 2px solid var(--border); }
+    th.th-ies { color: var(--ies-text); background: var(--ies-soft); border-left: 2px solid var(--ies-accent); border-right: 2px solid var(--ies-accent); }
+    td { padding: 10px 14px; border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    td:first-child { font-weight: 600; color: var(--text-primary); }
+    td.td-ies { border-left: 2px solid var(--ies-accent); border-right: 2px solid var(--ies-accent); font-weight: 600; color: var(--ies-text); background: var(--ies-soft); }
+    td.dash { color: var(--dash-color); }
+    .table-note { font-size: 11.5px; color: var(--text-muted); line-height: 1.5; margin-top: 6px; }
+    .table-note a { color: var(--ies-eyebrow); text-decoration: underline; }
 
-    .fit-box { background: #EEEDFE; border: 1px solid #AFA9EC; border-radius: 12px; padding: 20px 24px; }
-    .fit-title { font-size: 14px; font-weight: 700; color: #26215C; margin-bottom: 12px; }
+    /* Fit Assessment Box */
+    .fit-box { background: var(--ies-soft); border: 1px solid var(--ies-border); border-radius: 12px; padding: 22px 24px; }
+    .fit-title { font-size: 15px; font-weight: 700; color: var(--ies-title); margin-bottom: 14px; }
     .fit-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .fit-col-title { font-size: 12px; font-weight: 700; margin-bottom: 8px; }
-    .fit-list { list-style: none; font-size: 13px; color: #3C3489; line-height: 1.9; }
-    .fit-list.no { color: #6b5f8f; }
+    .fit-col-title { font-size: 12px; font-weight: 700; margin-bottom: 8px; color: var(--ies-title); }
+    .fit-col-title.no-title { color: var(--ies-muted); }
+    .fit-list { list-style: none; font-size: 13px; color: var(--ies-sub); line-height: 1.85; }
+    .fit-list.no { color: var(--ies-muted); }
     .fit-list li::before { content: "✓ "; font-weight: 700; }
     .fit-list.no li::before { content: "✕ "; font-weight: 700; }
-    .fit-note { font-size: 11.5px; color: #6b5f8f; margin-top: 14px; line-height: 1.6; border-top: 1px solid #AFA9EC; padding-top: 12px; }
+    .fit-note { font-size: 12px; color: var(--ies-muted); margin-top: 14px; line-height: 1.6; border-top: 1px solid var(--ies-border); padding-top: 12px; }
 
+    /* Resource Grids */
     .resource-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .resource-card { background: #fff; border: 1px solid #e0dfd8; border-radius: 10px; padding: 14px 16px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; transition: border-color .15s; }
-    .resource-card:hover { border-color: #aaa; }
-    .resource-title { font-size: 13px; font-weight: 700; line-height: 1.4; margin-bottom: 3px; }
-    .resource-source { font-size: 11px; color: #999; }
+    .resource-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; transition: border-color .15s, background .2s; }
+    .resource-card:hover { border-color: var(--ies-accent); }
+    .resource-title { font-size: 13px; font-weight: 700; line-height: 1.4; margin-bottom: 3px; color: var(--text-heading); }
+    .resource-source { font-size: 11px; color: var(--text-muted); }
     .badge { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 8px; white-space: nowrap; flex-shrink: 0; margin-top: 2px; }
     .badge-article { background: #E6F1FB; color: #0C447C; }
     .badge-guide { background: #FAEEDA; color: #633806; }
     .badge-official { background: #EEEDFE; color: #3C3489; }
     .badge-video { background: #F4F3FD; color: #534AB7; }
+    [data-theme="dark"] .badge-article { background: rgba(59,130,246,.2); color: #60a5fa; }
+    [data-theme="dark"] .badge-guide { background: rgba(245,158,11,.2); color: #fbbf24; }
+    [data-theme="dark"] .badge-official { background: rgba(139,92,246,.22); color: #c4b5fd; }
+    [data-theme="dark"] .badge-video { background: rgba(167,139,250,.22); color: #ddd6fe; }
 
-    .bridge { background: #EEEDFE; border: 1px solid #AFA9EC; border-radius: 12px; padding: 22px 26px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-    .bridge-title { font-size: 15px; font-weight: 700; color: #26215C; margin-bottom: 4px; }
-    .bridge-sub { font-size: 13px; color: #3C3489; }
+    /* Bridge Banner */
+    .bridge { background: var(--ies-soft); border: 1px solid var(--ies-border); border-radius: 12px; padding: 22px 26px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .bridge-title { font-size: 15px; font-weight: 700; color: var(--ies-title); margin-bottom: 4px; }
+    .bridge-sub { font-size: 13px; color: var(--ies-sub); max-width: 580px; }
     .bridge-btns { display: flex; gap: 10px; flex-wrap: wrap; }
-    .bridge-btn { background: #534AB7; color: #fff; border-radius: 24px; padding: 10px 20px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+    .bridge-btn { background: #534AB7; color: #fff; border-radius: 24px; padding: 10px 20px; font-size: 13px; font-weight: 700; white-space: nowrap; transition: background .15s; }
     .bridge-btn:hover { background: #3C3489; }
-    .bridge-btn-outline { background: #fff; color: #534AB7; border: 1px solid #AFA9EC; border-radius: 24px; padding: 10px 20px; font-size: 13px; font-weight: 700; white-space: nowrap; }
-    .bridge-btn-outline:hover { background: #F4F3FD; }
+    .bridge-btn-outline { background: var(--bg-surface); color: var(--ies-eyebrow); border: 1px solid var(--ies-border); border-radius: 24px; padding: 10px 20px; font-size: 13px; font-weight: 700; white-space: nowrap; transition: background .15s; }
+    .bridge-btn-outline:hover { background: var(--bg-hover); }
 
-    .footer { background: #fff; border-top: 1px solid #e0dfd8; padding: 24px 32px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #999; margin-top: 40px; }
-    .footer-brand { font-weight: 700; color: #555; }
-    .footer-links { display: flex; gap: 20px; }
-    .footer-links a { color: #999; }
-    .footer-links a:hover { color: #555; }
+    /* Expanded Footer */
+    .footer { background: var(--bg-surface); border-top: 1px solid var(--border); padding: 40px 32px 28px; margin-top: 48px; color: var(--text-secondary); transition: background .2s, border-color .2s; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; }
+    .footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 32px; padding-bottom: 28px; border-bottom: 1px solid var(--border-subtle); }
+    .footer-logo { font-size: 15px; font-weight: 700; color: var(--text-heading); display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .footer-tagline { font-size: 12.5px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 14px; max-width: 300px; }
+    .powered-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 99px; padding: 5px 12px; font-size: 12px; color: var(--text-primary); font-weight: 500; transition: border-color .15s, background .15s; }
+    .powered-pill strong { color: var(--accent-text); font-weight: 700; }
+    .powered-pill:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .footer-col-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--text-heading); margin-bottom: 12px; }
+    .footer-col-links { display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; }
+    .footer-col-links a { color: var(--text-secondary); transition: color .15s; }
+    .footer-col-links a:hover { color: var(--accent-text); }
+    .footer-bottom { padding-top: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--text-muted); }
+    .footer-bottom-links { display: flex; gap: 18px; }
+    .footer-bottom-links a:hover { color: var(--text-heading); }
 
+    @media (max-width: 900px) {
+      .nav-powered { display: none; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
     @media (max-width: 768px) {
+      .top-bar { padding: 7px 20px; font-size: 11.5px; }
+      .nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .nav-mobile-btn { display: inline-block; }
       .why-grid, .feature-grid, .resource-grid, .fit-cols { grid-template-columns: 1fr; }
       .section { padding: 24px 20px 0; }
       .page-header { padding: 28px 20px; }
-      .nav-links { display: none; }
       .bridge { flex-direction: column; align-items: flex-start; }
+      .footer { padding: 32px 20px 24px; }
+      .footer-top { grid-template-columns: 1fr; gap: 24px; }
     }
     @media (min-width: 769px) and (max-width: 960px) {
       .feature-grid { grid-template-columns: repeat(2, 1fr); }
@@ -117,8 +255,24 @@
 </head>
 <body>
 
+  <!-- Top Co-Branding Strip -->
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <span class="top-bar-badge">Powered by JBC Consulting</span>
+      <span>Independent QuickBooks Workforce &amp; Intuit Enterprise Suite resource hub.</span>
+    </div>
+    <a href="https://jbconsultdigital.com" class="top-bar-link">JBC Consulting ↗</a>
+  </div>
+
+  <!-- Main Sticky Navigation -->
   <nav class="nav">
-    <a href="https://workforcesolutionsonline.com/" class="nav-brand"><div class="nav-brand-dot"></div>Workforce Solutions</a>
+    <div class="nav-brand-wrap">
+      <a href="https://workforcesolutionsonline.com/" class="nav-brand">
+        <div class="nav-brand-dot"></div>Workforce Solutions
+      </a>
+      <a href="https://jbconsultdigital.com" class="nav-powered">by JBC Consulting</a>
+    </div>
+
     <div class="nav-links">
       <a href="https://workforcesolutionsonline.com/" class="nav-link">Home</a>
       <div class="nav-dropdown">
@@ -144,9 +298,36 @@
       </div>
       <a href="https://workforcesolutionsonline.com/partner-resources" class="nav-link">Partner &amp; Accountant Resources</a>
     </div>
-    <a href="https://workforcesolutionsonline.com/payroll-quoter" class="nav-cta">Payroll Quoter ↗</a>
+
+    <div class="nav-actions">
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle dark or light mode" title="Toggle dark/light mode">
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <a href="https://workforcesolutionsonline.com/payroll-quoter" class="nav-cta">Payroll Quoter ↗</a>
+      <button type="button" class="nav-mobile-btn" id="mobileMenuBtn" aria-label="Toggle Menu">Menu ▾</button>
+    </div>
   </nav>
 
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="https://workforcesolutionsonline.com/" class="mobile-link">Home</a>
+    <div class="mobile-group-title">For SMBs</div>
+    <a href="https://workforcesolutionsonline.com/smb-challenges" class="mobile-link">Challenges for SMBs</a>
+    <a href="https://workforcesolutionsonline.com/how-qbo-payroll-helps" class="mobile-link">How QuickBooks Workforce helps</a>
+    <a href="https://workforcesolutionsonline.com/benefits-for-smbs" class="mobile-link">Benefits for SMBs</a>
+    <a href="https://workforcesolutionsonline.com/switching-from-desktop" class="mobile-link">Switching from Desktop?</a>
+    <a href="https://workforcesolutionsonline.com/switching-payroll-providers" class="mobile-link">Switching payroll providers</a>
+    <div class="mobile-group-title">Solutions &amp; Resources</div>
+    <a href="https://workforcesolutionsonline.com/intuit-enterprise-suite" class="mobile-link" style="font-weight:700;color:var(--ies-eyebrow);">Intuit Enterprise Suite</a>
+    <a href="https://workforcesolutionsonline.com/payroll-resources" class="mobile-link">Payroll resources</a>
+    <a href="https://workforcesolutionsonline.com/qb-time-resources" class="mobile-link">QB Time resources</a>
+    <a href="https://workforcesolutionsonline.com/projects-labor-costing" class="mobile-link">Projects &amp; labor costing</a>
+    <a href="https://workforcesolutionsonline.com/workforce-hcm" class="mobile-link">What's New: HCM Features ✦</a>
+    <a href="https://workforcesolutionsonline.com/partner-resources" class="mobile-link">Partner &amp; Accountant Resources</a>
+  </div>
+
+  <!-- Page Header -->
   <div class="page-header">
     <div class="page-header-inner">
       <div class="eyebrow">Scaling beyond QuickBooks Online</div>
@@ -158,27 +339,37 @@
   <!-- WHY BUSINESSES GRADUATE -->
   <div class="section">
     <div class="section-header">
-      <div class="section-icon" style="background:#EEEDFE;">💡</div>
+      <div class="section-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </div>
       <div class="section-title">Why businesses graduate to Intuit Enterprise Suite</div>
     </div>
     <div class="why-grid">
       <div class="why-card">
-        <div class="why-icon">🏢</div>
+        <div class="why-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>
+        </div>
         <div class="why-title">Managing more than one entity</div>
         <p class="why-desc">Subsidiaries, franchises, acquisitions, or related businesses that today require separate QuickBooks logins and manual report-stitching in Excel to see the full picture.</p>
       </div>
       <div class="why-card">
-        <div class="why-icon">📊</div>
+        <div class="why-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
         <div class="why-title">Outgrowing spreadsheet-based reporting</div>
         <p class="why-desc">When closing the books takes days instead of hours, and every board meeting means rebuilding reports by hand, it's a sign standard QBO reporting has hit its ceiling.</p>
       </div>
       <div class="why-card">
-        <div class="why-icon">🔗</div>
+        <div class="why-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        </div>
         <div class="why-title">Intercompany transactions eating up staff time</div>
         <p class="why-desc">Manually recording matching entries across entities is slow and error-prone. IES automates eliminations at the transaction level as they happen.</p>
       </div>
       <div class="why-card">
-        <div class="why-icon">👥</div>
+        <div class="why-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
         <div class="why-title">Payroll, HR, and financials living in different systems</div>
         <p class="why-desc">As teams grow, disconnected payroll/HR tools create duplicate data entry. IES brings QuickBooks Workforce Elite's full HCM suite into the same platform as the books.</p>
       </div>
@@ -188,52 +379,72 @@
   <!-- SUMMER 2026 FEATURES -->
   <div class="section">
     <div class="section-header">
-      <div class="section-icon" style="background:#F4F3FD;">🆕</div>
+      <div class="section-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
       <div class="section-title">What's included — Summer 2026 release</div>
     </div>
     <div class="feature-grid">
       <div class="feature-card">
-        <div class="feature-icon">🧮</div>
+        <div class="feature-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+        </div>
         <div class="feature-title">Automated multi-entity close<span class="new-badge">New</span></div>
         <p class="feature-desc">Intercompany eliminations are generated and tracked automatically at the transaction level, and journal entries can be bulk-imported from spreadsheets — cutting close time from days to hours.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">🗂️</div>
+        <div class="feature-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        </div>
         <div class="feature-title">Multi-level entity hierarchy<span class="new-badge">New</span></div>
         <p class="feature-desc">Customizable entity structures reflect how the business actually operates — not just its legal structure — with consolidated statements that roll up correctly either way.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">📈</div>
+        <div class="feature-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
         <div class="feature-title">Dimensions &amp; peer benchmarking<span class="new-badge">New</span></div>
         <p class="feature-desc">Track financial activity across up to 20 custom dimensions — regions, departments, projects, product lines — well beyond classic classes and locations, plus real-time peer benchmarking.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">👔</div>
+        <div class="feature-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        </div>
         <div class="feature-title">Integrated HCM (QuickBooks Workforce Elite)<span class="new-badge">New</span></div>
         <p class="feature-desc">Hiring, onboarding, e-signatures, background checks (Checkr), employee documents, time off, performance management, and offboarding now run in the same environment as the financials.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">🏗️</div>
+        <div class="feature-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </div>
         <div class="feature-title">Construction Edition<span class="beta-badge">Beta</span></div>
         <p class="feature-desc">Intuit's first industry-specific IES vertical: cost groups for labor, materials, subcontractors, equipment, and overhead; project phases and budgets; estimating; AIA-style invoicing; e-signature proposals; and negative change orders. Also available as a paid add-on for QBO Advanced.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">💬</div>
+        <div class="feature-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
         <div class="feature-title">Intuit Intelligence chat<span class="new-badge">New</span></div>
         <p class="feature-desc">Ask plain-language questions about the numbers — no report-building required — and get answers pulled directly from the business's live financial data.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">🤖</div>
+        <div class="feature-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+        </div>
         <div class="feature-title">AI-powered automation</div>
         <p class="feature-desc">Chart-of-accounts standardization, variance detection, and intercompany categorization run in the background so finance teams direct the work instead of doing it manually.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">💱</div>
+        <div class="feature-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
         <div class="feature-title">Multi-currency<span class="beta-badge">Beta</span></div>
         <p class="feature-desc">Exchange rates live in one permissioned rate table, applied automatically with full change logging and drill-down to the transaction level in any currency. Available now for U.S.-dollar functional currency organizations, with international currencies arriving this fall.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">🔁</div>
+        <div class="feature-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        </div>
         <div class="feature-title">Cross-company bill pay<span class="beta-badge">Beta</span></div>
         <p class="feature-desc">Record a bill payment in one entity using a bank account from another entity — intercompany accounting is generated and handled automatically behind the scenes.</p>
       </div>
@@ -243,7 +454,9 @@
   <!-- VIDEOS -->
   <div class="section">
     <div class="section-header">
-      <div class="section-icon" style="background:#F4F3FD;">▶</div>
+      <div class="section-icon">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      </div>
       <div class="section-title">Watch: Intuit Enterprise Suite in action</div>
     </div>
     <div class="resource-grid">
@@ -277,7 +490,9 @@
   <!-- COMPARISON TABLE -->
   <div class="section">
     <div class="section-header">
-      <div class="section-icon" style="background:#EEEDFE;">📊</div>
+      <div class="section-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      </div>
       <div class="section-title">QuickBooks Online Advanced vs. Intuit Enterprise Suite</div>
     </div>
     <div class="table-wrap">
@@ -299,7 +514,7 @@
           <tr><td>Typical business size</td><td>Up to ~$5M revenue, single entity</td><td class="td-ies">$5M–$250M revenue, single or multi-entity</td></tr>
           <tr><td>Setup &amp; support model</td><td>Self-serve</td><td class="td-ies">Guided setup + dedicated Customer Success Manager</td></tr>
           <tr><td>User limit</td><td>Up to 25 billable users</td><td class="td-ies">Up to 500 users across entities</td></tr>
-          <tr><td>Inventory management</td><td>Basic tracking</td><td class="td-ies dash" style="color:#999; font-weight:400;">Not supported natively as of 2026 — pair with an external inventory system</td></tr>
+          <tr><td>Inventory management</td><td>Basic tracking</td><td class="td-ies dash" style="color:var(--text-muted); font-weight:400;">Not supported natively as of 2026 — pair with an external inventory system</td></tr>
         </tbody>
       </table>
     </div>
@@ -312,7 +527,7 @@
       <div class="fit-title">Is Intuit Enterprise Suite the right fit?</div>
       <div class="fit-cols">
         <div>
-          <div class="fit-col-title" style="color:#26215C;">Good fit for businesses that:</div>
+          <div class="fit-col-title">Good fit for businesses that:</div>
           <ul class="fit-list">
             <li>Manage multiple entities, locations, or subsidiaries</li>
             <li>Are project-based — construction, specialty trades, professional services</li>
@@ -321,7 +536,7 @@
           </ul>
         </div>
         <div>
-          <div class="fit-col-title" style="color:#6b5f8f;">Not yet the right fit if:</div>
+          <div class="fit-col-title no-title">Not yet the right fit if:</div>
           <ul class="fit-list no">
             <li>Inventory is core to the business — no serial/lot tracking, barcode workflows, or assembly builds as of 2026</li>
             <li>The business needs global, heavy-manufacturing, or deep-customization ERP capability</li>
@@ -336,7 +551,9 @@
   <!-- QSP / PROADVISOR RESOURCES -->
   <div class="section">
     <div class="section-header">
-      <div class="section-icon" style="background:#FAEEDA;">📄</div>
+      <div class="section-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </div>
       <div class="section-title">QSP Partner &amp; ProAdvisor guides</div>
     </div>
     <div class="resource-grid">
@@ -362,7 +579,9 @@
   <!-- OFFICIAL INTUIT RESOURCES -->
   <div class="section">
     <div class="section-header">
-      <div class="section-icon" style="background:#EEEDFE;">✓</div>
+      <div class="section-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
       <div class="section-title">Official Intuit resources</div>
     </div>
     <div class="resource-grid">
@@ -385,22 +604,94 @@
         <div class="bridge-sub">See how QBO Projects and QuickBooks Workforce handle labor costing and payroll today — then compare against what Intuit Enterprise Suite adds at scale.</div>
       </div>
       <div class="bridge-btns">
-        <a href="https://workforcesolutionsonline.com/projects-labor-costing" class="bridge-btn-outline">See QBO Projects & labor costing</a>
+        <a href="https://workforcesolutionsonline.com/projects-labor-costing" class="bridge-btn-outline">See QBO Projects &amp; labor costing</a>
         <a href="https://intuit.ziftone.com/#/page/directory" target="_blank" rel="noopener" class="bridge-btn">Find a QSP Partner ↗</a>
       </div>
     </div>
   </div>
 
+  <!-- Expanded Multi-Column Footer -->
   <footer class="footer">
-    <div class="footer-brand">© 2026 Workforce Solutions</div>
-    <div class="footer-links">
-      <a href="https://workforcesolutionsonline.com/">Home</a>
-      <a href="https://workforcesolutionsonline.com/partner-resources">Partner resources</a>
-      <a href="https://workforcesolutionsonline.com/privacy-policy">Privacy policy</a>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-logo">
+            <div class="nav-brand-dot"></div>Workforce Solutions
+          </div>
+          <p class="footer-tagline">Your central resource hub for QuickBooks Workforce, QB Time, payroll compliance, and Intuit Enterprise Suite.</p>
+          <a href="https://jbconsultdigital.com" class="powered-pill">
+            <span>Powered by</span> <strong>JBC Consulting</strong> <span>↗</span>
+          </a>
+        </div>
+
+        <div>
+          <div class="footer-col-title">For Businesses</div>
+          <div class="footer-col-links">
+            <a href="https://workforcesolutionsonline.com/smb-challenges">Challenges for SMBs</a>
+            <a href="https://workforcesolutionsonline.com/how-qbo-payroll-helps">How QuickBooks Workforce helps</a>
+            <a href="https://workforcesolutionsonline.com/switching-payroll-providers">Switching payroll providers</a>
+            <a href="https://workforcesolutionsonline.com/intuit-enterprise-suite">Intuit Enterprise Suite</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Tools &amp; Guides</div>
+          <div class="footer-col-links">
+            <a href="https://workforcesolutionsonline.com/payroll-quoter">Payroll Quoter</a>
+            <a href="https://workforcesolutionsonline.com/payroll-resources">Payroll resources</a>
+            <a href="https://workforcesolutionsonline.com/qb-time-resources">QB Time resources</a>
+            <a href="https://workforcesolutionsonline.com/projects-labor-costing">Projects &amp; labor costing</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Partners &amp; Info</div>
+          <div class="footer-col-links">
+            <a href="https://workforcesolutionsonline.com/partner-resources">Partner &amp; Accountant Resources</a>
+            <a href="https://workforcesolutionsonline.com/workforce-hcm">What's New: HCM Features</a>
+            <a href="https://workforcesolutionsonline.com/reviews">Reviews</a>
+            <a href="https://jbconsultdigital.com">JBC Consulting</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 Workforce Solutions. Powered by <a href="https://jbconsultdigital.com" style="color:var(--accent-text);font-weight:700;">JBC Consulting</a>.</div>
+        <div class="footer-bottom-links">
+          <a href="https://workforcesolutionsonline.com/">Home</a>
+          <a href="https://workforcesolutionsonline.com/partner-resources">Partner resources</a>
+          <a href="https://workforcesolutionsonline.com/privacy-policy">Privacy policy</a>
+        </div>
+      </div>
     </div>
   </footer>
 
   <script>
+    // Dark / Light Mode Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          document.documentElement.removeAttribute('data-theme');
+          localStorage.setItem('wf_theme', 'light');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          localStorage.setItem('wf_theme', 'dark');
+        }
+      });
+    }
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('open');
+      });
+    }
+
+    // Automatically open external links in a new tab
     document.querySelectorAll('a[href]').forEach(a => {
       const href = a.getAttribute('href');
       const isExternal = href && (href.startsWith('http://') || href.startsWith('https://')) && !href.includes(window.location.hostname);
